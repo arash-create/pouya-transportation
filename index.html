@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pouya Transportation and Dispatching LLC</title>
+  <meta name="description" content="Dynamic, reliable, and luxurious transportation — Sedans, SUVs, Vans, Sprinters, mini buses, and motor coaches. Phoenix, AZ · Nationwide & International coordination." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0a0a0b;
+      --panel:#111113;
+      --text:#f6f6f7;
+      --muted:#b9bdc6;
+      --brand:#b9923b;
+      --brand-2:#e0c27a;
+      --accent:#b9923b;
+      --ok:#39d29e;
+      --err:#ff6b6b;
+      --radius:18px;
+      --shadow:0 8px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;}
+    a{color:var(--brand-2);text-decoration:none}
+    a:hover{opacity:.9}
+    .container{width:min(1200px,92%);margin-inline:auto}
+    header{
+      position:sticky;top:0;z-index:50;backdrop-filter:saturate(180%) blur(8px);
+      background:linear-gradient(180deg,rgba(10,10,11,.92),rgba(10,10,11,.6));
+      border-bottom:1px solid rgba(255,255,255,.06)
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{height:44px;width:auto;display:block;border-radius:8px;box-shadow:var(--shadow);background:#fff}
+    .brand h1{font-size:18px;line-height:1;margin:0;font-weight:800}
+    .tag{font-size:12px;color:var(--muted)}
+    nav a{margin-left:18px;font-weight:700;color:#ececec;opacity:.95}
+    nav a.btn{margin-left:24px;padding:10px 16px;border-radius:12px;background:linear-gradient(140deg,var(--brand),var(--brand-2));color:#121214}
+
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:56px 0}
+    .hero-card{background:radial-gradient(1200px 520px at -10% -40%,rgba(185,146,59,.22),transparent 55%),var(--panel);
+      border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+    .hero-media{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid rgba(255,255,255,.06);box-shadow:var(--shadow)}
+    .hero-media img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(0.85) contrast(1.05)}
+    .eyebrow{color:var(--brand-2);letter-spacing:.15em;font-size:12px;text-transform:uppercase;font-weight:800}
+    h2{font-size:44px;line-height:1.05;margin:10px 0 14px}
+    .lead{color:#e3e4e9;font-size:18px;opacity:.98}
+    .hero .cta{margin-top:18px;display:flex;flex-wrap:wrap;gap:12px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;font-weight:800;border:1px solid rgba(255,255,255,.08);background:#17171a;color:#fff}
+    .btn.primary{background:linear-gradient(140deg,var(--brand),var(--brand-2));color:#121214;border-color:transparent}
+    .btn:hover{transform:translateY(-1px);transition:.2s ease}
+
+    section{padding:64px 0}
+    .panel{background:var(--panel);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .grid{display:grid;gap:22px}
+
+    .kicker{font-weight:800;color:var(--brand-2);text-transform:uppercase;font-size:12px;letter-spacing:.12em}
+    .section-title{font-size:32px;margin:10px 0 12px}
+    .muted{color:var(--muted)}
+
+    .features{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+    .feature{padding:20px;border-radius:16px;border:1px solid rgba(255,255,255,.06);background:linear-gradient(180deg,rgba(185,146,59,.14),transparent 60%)}
+    .feature h4{margin:6px 0 8px}
+
+    .fleet-cards{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+    .fleet-card{padding:0;border-radius:18px;border:1px solid rgba(255,255,255,.06);background:#151517;overflow:hidden}
+    .fleet-card img{width:100%;height:168px;object-fit:cover;display:block}
+    .fleet-card .content{padding:16px}
+    .fleet-card h5{margin:6px 0 6px}
+
+    form{display:grid;gap:14px}
+    input,select,textarea{background:#131316;color:#f3f4f6;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px 14px;font:inherit}
+    textarea{min-height:120px}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .badge{display:inline-block;border:1px solid rgba(255,255,255,.18);padding:6px 10px;border-radius:999px;color:#e9e9ea;font-size:12px}
+
+    .footer{padding:36px 0;border-top:1px solid rgba(255,255,255,.06);color:#bfc2cb}
+    .center{display:flex;align-items:center;justify-content:center;text-align:center}
+
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr}
+      nav{display:none}
+    }
+    .success{display:none;margin-bottom:14px;border-left:4px solid var(--ok);background:rgba(58,210,159,.12);padding:12px 14px;border-radius:10px}
+    .success.show{display:block}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <img src="logo.png" alt="Pouya Transportation logo" />
+        <div>
+          <h1>Pouya Transportation & Dispatching LLC</h1>
+          <div class="tag">Phoenix, AZ • Nationwide & International coordination</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#fleet">Fleet</a>
+        <a href="#contact" class="btn">Get a Quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="container hero">
+    <div class="hero-card">
+      <div class="eyebrow">پویا • “Dynamic” & “Active”</div>
+      <h2>Welcome to Pouya Transportation and Dispatching LLC</h2>
+      <p class="lead">With over four decades of experience, we deliver reliable, dynamic, and luxurious transportation solutions from Phoenix, AZ—serving clients across the United States and internationally.</p>
+      <div class="cta">
+        <a class="btn primary" href="#contact">Request a Quote</a>
+        <a class="btn" href="#fleet">Explore Our Fleet</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img src="images/hero-suv.jpg" alt="Black luxury SUV (Escalade/Suburban)" />
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container grid" style="grid-template-columns:1.1fr .9fr;gap:28px">
+      <div>
+        <div class="kicker">About Us</div>
+        <h3 class="section-title">Our Story</h3>
+        <p>Established in 2010, Pouya Transportation and Dispatching LLC is a family-owned business led by a 40-year veteran in the transportation industry. The name "Pouya" (پویا) — meaning dynamic and active — captures our commitment to innovative, reliable service. Based in Phoenix, AZ, we provide top-tier passenger services across the U.S. and internationally, continually evolving to meet the diverse needs of our clients.</p>
+      </div>
+      <div class="panel" style="padding:22px">
+        <p class="muted">Highlights</p>
+        <ul>
+          <li>Corporate travel, airport transfers, special events, and private tours</li>
+          <li>On-time pickup, route planning, and discreet service</li>
+          <li>Affiliates network for large-capacity vehicles and multi-city coordination</li>
+          <li>Fully insured, safety-first operations and meticulously maintained vehicles</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <div class="kicker">Services</div>
+      <h3 class="section-title">Chauffeur Services</h3>
+      <p class="muted">From corporate travel and airport transfers to special events and private tours, our chauffeurs ensure a smooth, stress-free experience—tailored to your schedule with punctuality, comfort, and discretion.</p>
+
+      <div class="grid features" style="margin-top:20px">
+        <div class="feature">
+          <h4>Corporate & Executive</h4>
+          <p>Board meetings, client entertainment, roadshows—premium vehicles and white-glove service.</p>
+        </div>
+        <div class="feature">
+          <h4>Airport Transfers</h4>
+          <p>PHX Sky Harbor, regional airports, and FBOs with proactive flight tracking.</p>
+        </div>
+        <div class="feature">
+          <h4>Events & Leisure</h4>
+          <p>Weddings, concerts, sports, golf trips, and private tours across Arizona.</p>
+        </div>
+        <div class="feature">
+          <h4>Group Logistics</h4>
+          <p>From 1 to 5,000 passengers with affiliate motor coaches (24–56 seats).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fleet -->
+  <section id="fleet">
+    <div class="container">
+      <div class="kicker">Fleet</div>
+      <h3 class="section-title">Diverse and Luxurious Fleet</h3>
+      <p class="muted">Sedans and SUVs blend luxury and comfort, while Vans and Sprinters provide versatility and space. For larger groups, mini buses and motor coaches (24–56 seats) keep everyone moving in style.</p>
+      <div class="grid fleet-cards" style="margin-top:20px">
+        <div class="fleet-card">
+          <img src="images/sedan.jpg" alt="Executive sedan" />
+          <div class="content">
+            <h5>Sedan</h5>
+            <p>Elegant executive sedans ideal for solo travelers and small parties.</p>
+          </div>
+        </div>
+        <div class="fleet-card">
+          <img src="images/suv-escalade.jpg" alt="Cadillac Escalade SUV" />
+          <div class="content">
+            <h5>SUV</h5>
+            <p>Spacious SUVs (Escalade, Suburban) with premium interiors for families and corporate groups.</p>
+          </div>
+        </div>
+        <div class="fleet-card">
+          <img src="images/van.jpg" alt="Passenger van" />
+          <div class="content">
+            <h5>Van</h5>
+            <p>Comfortable vans for mid-sized groups and airport shuttles.</p>
+          </div>
+        </div>
+        <div class="fleet-card">
+          <img src="images/sprinter.jpg" alt="Mercedes Sprinter" />
+          <div class="content">
+            <h5>Sprinter</h5>
+            <p>Business-class Sprinters for VIP groups and roadshows.</p>
+          </div>
+        </div>
+        <div class="fleet-card">
+          <img src="images/minibus.jpg" alt="Mini bus 24–32 seats" />
+          <div class="content">
+            <h5>Mini Bus</h5>
+            <p>24–32 seat mini buses via trusted affiliate partners.</p>
+          </div>
+        </div>
+        <div class="fleet-card">
+          <img src="images/coach.jpg" alt="Motor coach 40–56 seats" />
+          <div class="content">
+            <h5>Motor Coach</h5>
+            <p>Large 40–56 seat coaches for conferences and large events.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="padding:22px;margin-top:22px">
+        <h4 style="margin:6px 0 10px">Group Travel</h4>
+        <p>For group needs from 1 to 5,000 passengers, we coordinate vehicles through our own fleet and a nationwide network of vetted affiliates. Whether it’s a Phoenix event, a Grand Canyon tour, a Sedona retreat, or PHX airport transfers, we secure the best pricing and quality service across Arizona and beyond.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container" style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+      <div>
+        <div class="kicker">Contact</div>
+        <h3 class="section-title">Get in Touch</h3>
+        <p class="muted">Questions, pricing, or custom itineraries—tell us a few details and we’ll follow up promptly.</p>
+        <div class="panel" style="padding:18px;margin-top:12px">
+          <p style="margin:0 0 6px"><strong>Email:</strong> <a href="mailto:info@pouyatransportation.com">info@pouyatransportation.com</a></p>
+          <p style="margin:0" class="muted">Phoenix, AZ • Service across the U.S. & international coordination</p>
+        </div>
+      </div>
+      <div>
+        <div id="success" class="success">Thank you! Your request was sent. We’ll be in touch shortly.</div>
+        <form action="https://formsubmit.co/info@pouyatransportation.com" method="POST" class="panel" style="padding:18px" id="quoteForm">
+          <input type="hidden" name="_captcha" value="true">
+          <input type="hidden" name="_subject" value="New Quote Request — Pouya Transportation">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_redirect" value="https://example.com/thank-you">
+
+          <div class="form-row">
+            <div><label>Name<br><input name="name" required placeholder="Full name"></label></div>
+            <div><label>Phone<br><input name="phone" required placeholder="(###) ###-####"></label></div>
+          </div>
+          <div class="form-row">
+            <div><label>Email<br><input type="email" name="email" required placeholder="you@example.com"></label></div>
+            <div><label>Passengers<br>
+              <select name="passengers" required>
+                <option value="1-3">1–3</option>
+                <option value="4-6">4–6</option>
+                <option value="7-14">7–14</option>
+                <option value="15-24">15–24</option>
+                <option value="25-40">25–40</option>
+                <option value="41-56">41–56</option>
+                <option value=">56">More than 56</option>
+              </select>
+            </label></div>
+          </div>
+          <div class="form-row">
+            <div><label>Pickup Location<br><input name="pickup" required placeholder="Address / Airport / Hotel"></label></div>
+            <div><label>Dropoff Location<br><input name="dropoff" required placeholder="Address / Venue"></label></div>
+          </div>
+          <div class="form-row">
+            <div><label>Date<br><input type="date" name="date" required></label></div>
+            <div><label>Time<br><input type="time" name="time" required></label></div>
+          </div>
+          <div class="form-row">
+            <div><label>Vehicle Type<br>
+              <select name="vehicle">
+                <option>Sedan</option>
+                <option>SUV</option>
+                <option>Van</option>
+                <option>Sprinter</option>
+                <option>Mini Bus</option>
+                <option>Motor Coach</option>
+                <option>Not sure</option>
+              </select>
+            </label></div>
+            <div><label>Occasion<br><input name="occasion" placeholder="Business, Airport, Event, Tour..."></label></div>
+          </div>
+          <div>
+            <label>Notes<br><textarea name="notes" placeholder="Flight #, special requests, child seats, ADA needs, etc."></textarea></label>
+          </div>
+          <button class="btn primary" type="submit">Send Request</button>
+          <div class="muted" style="margin-top:8px;font-size:12px">This form emails <strong>info@pouyatransportation.com</strong>. You’ll receive a confirmation from FormSubmit on first use.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer center">
+    <div class="container center" style="flex-direction:column;gap:8px">
+      <div>© <span id="year"></span> Pouya Transportation and Dispatching LLC. All rights reserved.</div>
+      <div class="muted" style="font-size:12px">Luxury ground transportation • Phoenix, AZ • Sedans, SUVs, Vans, Sprinters, Mini Buses & Motor Coaches</div>
+    </div>
+  </footer>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    if(params.get('success')==='1'){
+      const s = document.getElementById('success');
+      if(s) s.classList.add('show');
+      history.replaceState({}, '', location.pathname);
+    }
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const form = document.getElementById('quoteForm');
+    form.addEventListener('submit', function(){
+      const url = new URL(window.location.href);
+      url.searchParams.set('success','1');
+      form.querySelector('input[name="_redirect"]').value = url.toString();
+    });
+  </script>
+</body>
+</html>
